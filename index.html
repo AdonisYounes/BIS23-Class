@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Adonis — HTML Intro</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Optional background texture toggle -->
+  <div class="bg-texture" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <img src="logo.jpg" alt="Site logo" class="logo" />
+    <h1 class="title">Adonis Younes</h1>
+    <p class="tagline">Student • Security-minded Developer • Builder</p>
+
+    <nav class="nav">
+      <a href="#intro">Intro</a>
+      <a href="#bio">Bio</a>
+      <a href="#work">Picture</a>
+      <a href="#links">Links</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- Introduction text + font styles/colors requirement -->
+    <section id="intro" class="card">
+      <h2><span class="accent">Introduction</span></h2>
+      <p>
+        Welcome to my course site. I’m using this page to host assignments and
+        showcase my work. You’ll see different <em>font styles</em>,
+        <strong>weights</strong>, and <span class="color-pop">colors</span> as required.
+      </p>
+    </section>
+
+    <!-- Short bio -->
+    <section id="bio" class="card">
+      <h2>Short Bio</h2>
+      <p>
+        I’m a CS student focused on cybersecurity and systems.
+        I enjoy hands-on labs, lifting, and building small tools that make life easier.
+      </p>
+    </section>
+
+    <!-- At least one picture/graphic (preferably your own) -->
+    <section id="work" class="card">
+      <h2>Picture</h2>
+      <figure class="figure">
+        <img src="sample-photo.jpg" alt="A project or personal photo" />
+        <figcaption>Hover me for a subtle effect.</figcaption>
+      </figure>
+    </section>
+
+    <!-- Footer with hyperlinks -->
+    <section id="links" class="card">
+      <h2>Helpful Links</h2>
+      <ul class="link-list">
+        <li><a class="hover-pop" href="https://github.com/AdonisYounes" target="_blank" rel="noopener">My GitHub</a></li>
+        <li><a class="hover-pop" href="https://www.w3schools.com/" target="_blank" rel="noopener">W3Schools</a></li>
+        <li><a class="hover-pop" href="https://tympanus.net/codrops/2019/01/31/custom-cursor-effects/" target="_blank" rel="noopener">Mouse / Cursor Effects (reference)</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>© All Rights Reserved 2012</p>
+    <p class="mini">
+      Built with HTML &amp; CSS. Background texture optional—toggle in <code>style.css</code>.
+    </p>
+  </footer>
+</body>
+</html>
+
+<div class="cursor-dot"></div>
+<div class="cursor-outline"></div>
+
+<script>
+  const cursorDot = document.querySelector(".cursor-dot");
+  const cursorOutline = document.querySelector(".cursor-outline");
+
+  window.addEventListener("mousemove", e => {
+    const { clientX: x, clientY: y } = e;
+
+    cursorDot.style.left = `${x}px`;
+    cursorDot.style.top = `${y}px`;
+
+    cursorOutline.style.left = `${x}px`;
+    cursorOutline.style.top = `${y}px`;
+
+    cursorOutline.style.transform = "translate(-50%, -50%) scale(1.2)";
+    setTimeout(() => {
+      cursorOutline.style.transform = "translate(-50%, -50%) scale(1)";
+    }, 100);
+  });
+</script>
+
